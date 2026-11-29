@@ -53,6 +53,7 @@ vector_region_buildings.bin: Buildings of the whole area of the street maps outs
 vector_region_zones.bin: Land use of the whole area of the street maps outside the boxes of the campuses: housing, shops and offices, industry, school and hospital grounds, car parks, pitches, pedestrian areas, platforms, sand and rock, wetland, railway land, farmland, allotments, golf courses, quarries and landfill, the airfield, heath and orchards (OpenStreetMap areas, the ones that the extract of BBBike cannot assemble read whole from the extract of Sweden; binary, whole numbers of 1/2^26 of the width of the world)
 vector_region_paths.bin: Paths of the whole area of the street maps outside the boxes of the campuses: service roads and tracks, footways, paths, cycleways and bridleways, and steps, as open lines with their class and level (on the surface, on a bridge, in a tunnel) (OpenStreetMap highway ways; binary, whole numbers of 1/2^26 of the width of the world)
 map_labels.bin: The words of the 2D map: the names of streets (a label every 300 m of each named street), places (suburbs, islands, villages), lakes and bays, parks and nature reserves, stations, shops and services and buildings of the whole area of the street maps, each with its class, the zoom from which it is written, its priority and its place (OpenStreetMap names, in the language of the place; binary, whole numbers of 1/2^23 of the width of the world)
+emergency.json: Defibrillators, hospitals, urgent care and primary care centres of the county of Stockholm for the emergency panel: the OpenStreetMap objects (type and number, position, name, a free text of the tags that is not translated, opening hours, access) as of the day of the extract that the first line says
 bike_graph.bin: Bicycle network of greater Stockholm, Sodertalje and Haninge: cycle ways, paths, streets and what a rider can do on them, as nodes and edges (binary)
 
 FORMAT NOTES (from the scripts that build the files)
@@ -830,6 +831,56 @@ when the servers are not busy. Nothing is sent but the query. Map data (c) OpenS
 
 --list     prints the requests and which are already in the cache
 --offline  works the labels out from the cache only, with no request (the day the servers are down)
+
+[build_emergency.py]
+Builds assets/data/emergency.json: the defibrillators and the health facilities of the county of Stockholm that the emergency panel of the app lists, from an extract of OpenStreetMap.
+
+    tools/.venv/Scripts/python -I -X utf8 tools/build_emergency.py --pbf C:/dev/osm_sweden/sweden-latest.osm.pbf [--out assets/data/emergency.json] [--osm-date YYYY-MM-DD] [--check]
+
+The source is a .osm.pbf that is already on the disk (the extract of Sweden of Geofabrik, the one that tools/cut_extract.py reads: nothing is downloaded here). The date of the file is the
+`osmosis_replication_timestamp` of its header (the day of the OpenStreetMap data), or --osm-date when the header has none. The same extract always gives the same bytes: `--check` builds the
+file again in memory and says whether it is the one of the repository. Map data (c) OpenStreetMap contributors, ODbL: the file is in the open-data offer (tools/pack_osm_data.py).
+
+WHAT IS KEPT (every object whose position is inside the county of Stockholm, the relation 54391 of OpenStreetMap, `ISO3166-2=SE-AB`; a way or a relation is placed at the middle of its area):
+  aed       `emergency=defibrillator`, unless its `access` is `private` or `no` (a stranger cannot use it)
+  hospital  `amenity=hospital` (or `healthcare=hospital` with no other amenity) with a name that says "sjukhus", "lasarett" or "hospital", or that OpenStreetMap says has an emergency department.
+            `e` is 1 when OpenStreetMap says that it has an emergency department round the clock (`emergency=yes` or `emergency_ward_entrance` together with `opening_hours=24/7`, or the speciality
+            `emergency`, or "akutmottagning" in the name), 0 when it says `emergency=no`, and absent when it says nothing or less: a bare `emergency=yes` says nothing of the hours, and near-emergency
+            care that is open from 08 to 22 is `urgent`, not an emergency department. A part of a hospital that is mapped on its own ("Danderyds sjukhus Akutmottagning" within 700 m of
+            "Danderyds sjukhus") is not listed: the hospital is, with `e` 1
+  urgent    urgent care by its name: närakut, kvartersakut, jourcentral, jourmottagning or akutklinik, or an "akutmottagning" tagged as a clinic or a doctor (one tagged as a hospital is a hospital with
+            its emergency department)
+  clinic    primary care: `amenity=clinic` or `doctors`, `healthcare=clinic`, `centre` or `doctor` (or a hospital tag), with "vårdcentral", "vårdcentrum", "hälsocentral", "husläkar", "distriktsläkare"
+            or "familjeläkarna" in the name, or with the speciality `general` and nothing besides it but community, internal medicine or vaccination
+  The same place twice (the same kind, within 120 m, one name the same as the other or the start of it) is listed once, the one that says more.
+NOT KEPT (`--report` counts them by reason): an object with no name; a defibrillator with private access; a unit of children, mothers, psychiatry, addiction, eyes or teeth (not where a student
+goes with an ordinary emergency); a nursing home ("sjukhem"), a dialysis, a children's health centre or a hospital with no hospital word in its name and no emergency department; every other clinic or
+doctor (the specialists, the foot, skin and beauty clinics, the vaccination offices: not primary care). Pharmacies, dentists and vets are not read, and `emergency=yes` on a road or a gate is not read
+either (the filter asks for health tags only). Then a few defibrillators that a person read and found to be unfit are taken out or lose a text or their hours: SCRUBBED below, each with its reason.
+
+THE FILE (UTF-8 JSON, LF, one item a line; the app reads it with lib/services/emergency_data.dart):
+  {"v":1,"osm":"2026-11-21","area":"Stockholms län","bbox":[south,west,north,east],"counts":{"aed":N,"hospital":N,"urgent":N,"clinic":N},"items":[
+  {"k":"aed","y":5933712,"x":1806301,"t":"n","i":123456789,"n":"name","d":"detail","h":"opening_hours","a":"access","in":1,"l":"level"},
+  ...]}
+  v        the version of the format (1)
+  osm      the day of the OpenStreetMap data (the date of the extract, not of this build)
+  bbox     the box of the county, in degrees (south, west, north, east), rounded outwards to 0.01: the county is NOT a rectangle (Uppsala is inside the box and outside the county)
+  counts   how many items of each kind the file has (a check: the app compares them with the items)
+  k        the kind: "aed", "hospital", "urgent" or "clinic"
+  y, x     the latitude and the longitude in degrees times 100,000, as whole numbers (1e-5 degrees, about a metre)
+  t, i     the type of the OpenStreetMap object ("n" node, "w" way, "r" relation) and its number (https://www.openstreetmap.org/node/<i>)
+  n        the `name` tag, as written (absent when there is none)
+  d        a short free text, in the language of the tag and never translated: `defibrillator:location` (or its `:sv`, then `:en` form, then `description`) of a defibrillator, `description` of the others
+           (cut at 140 characters at the end of a word, with "…"; absent when it holds a web address, an e-mail address or a phone number, and for the few texts that name a private person or
+           say something about one day: SCRUBBED in tools/build_emergency.py, each with its reason)
+  h        the `opening_hours` tag, as written (OpenStreetMap syntax)
+  a        the `access` tag of a defibrillator (yes, permissive, customers, permit, private...)
+  in       1 when the defibrillator is `indoor=yes`, 0 when `indoor=no`
+  l        the `level` tag of a defibrillator (0, -1, 1...)
+  o        the `operator` tag of a hospital, an urgent care or a clinic (a company or a county: never of a defibrillator, where it is sometimes the name of a private person)
+  e        hospitals only: 1 emergency department, 0 none (see above)
+  r        the `ref` tag of a defibrillator
+No other tag is copied. Nothing is invented: a field that OpenStreetMap does not give is not there.
 
 [bike_graph_codec.py]
 The file format of the bike ways bundled in the app (assets/data/bike_graph.bin): the reference encoder and decoder.

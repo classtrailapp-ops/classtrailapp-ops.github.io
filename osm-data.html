@@ -18,7 +18,7 @@
 <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>.
 &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
 
-<p>The street map, the walking network, the bicycle network, the entrances, the places and the addresses of Classtrail are drawn and computed on the phone from data files
+<p>The street map, the walking network, the bicycle network, the entrances, the places, the addresses and the defibrillators and health facilities of Classtrail are drawn and computed on the phone from data files
 that are derived from OpenStreetMap. This page offers those files to everyone, under the same licence, as the licence asks.</p>
 
 <h2>Download</h2>
@@ -60,6 +60,13 @@ and the rules.</p>
 for bikes of OpenStreetMap): the position, whether there is a roof, lockers or a charger, how many bikes fit, whether it is paid and whether it is for everybody.
 It was made by <code>build_bike_parking.py</code>, whose first lines describe the format; the places marked private in OpenStreetMap are only listed by their
 identifier, so that the app does not send anybody there.</p>
+
+<h2>The defibrillators and the health facilities</h2>
+<p><code>emergency.json</code> lists the defibrillators, hospitals, urgent care places and primary care centres of the county of Stockholm that OpenStreetMap holds, for the emergency panel of the app:
+for each one the number of the OpenStreetMap object (node, way or relation), the position (to 1e-5 degrees), the name, a short free text of the tags (where the defibrillator is, in the language
+in which the mapper wrote it, never translated), the opening hours and, for a defibrillator, the access, whether it is indoors and the level. The first line says the day of the OpenStreetMap data that the copy was made from. It is incomplete by nature
+(OpenStreetMap is written by volunteers: it holds a small part of the defibrillators that are registered in Sweden) and the app says so. The operator of a defibrillator is not kept
+(it is sometimes the name of a private person). It was made by <code>build_emergency.py</code> from the extract of Sweden of Geofabrik, and its first lines describe the format and what was left out and why.</p>
 
 <h2>The names of the buildings</h2>
 <p><code>building_labels_osm.json</code> holds the names that OpenStreetMap gives to buildings and the street addresses (from the address points of OpenStreetMap) that label the others:
