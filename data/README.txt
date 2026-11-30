@@ -411,7 +411,7 @@ Sources:
 Record: [lat, lng, kind (0 gym, 1 outdoor gym), name, access (0 unknown, 1 free, 2 paid, 3 members), website, source (0 osm, 1 kth)]
         and, for the places in HOURS: times (OpenStreetMap syntax), 1 (read on an official page), day read, page, note
 
-WHAT IS IN THE FILE (10 Nov 2026, and 16 Nov 2026 for Ersta and Frescati): only places CONFIRMED against a page of their operator or owner that is current (CONFIRMED below,
+WHAT IS IN THE FILE (10 Nov 2026, 16 Nov 2026 for Ersta and Frescati and 30 Nov 2026 for four places that were missing): only places CONFIRMED against a page of their operator or owner that is current (CONFIRMED below,
 with the evidence of each; the list of what was dropped and why is docs/GYMS_VERIFICATION.md). OpenStreetMap is only used to FIND
 candidates: the ones that are not confirmed are printed and are NOT in the app (gyms close and move: of the 53 places this script
 once took from OpenStreetMap, 20 could not be confirmed, 5 of them are gone for sure, FLX Fitness among them). To add a place,
@@ -420,6 +420,13 @@ check it on its own page and add a line to CONFIRMED.
 TIMES (13 Nov 2026): only where the official page states them for THAT place; the app shows what it cannot read as text and says nothing
 where there are none (docs/OPENING_HOURS.md). Left out on purpose: clubs whose page lists ranges it does not label, ranges with no days, and
 anything seen only through a search snippet.
+
+TIMES (30 Nov 2026, docs/OBRA_GIMNASIOS_HORARIOS.md): the pages of the clubs that had none were read again for their WEEK (the tables "Öppettider" and "Bemannat" of
+Nordic Wellness, "Alla öppettider" of STC, "Ordinarie öppettider" of Friskis & Svettis, the tables of SATS, Itrim and Saga, the page of the City of Stockholm for the gym of
+Forsgrénska badet) and so were the pages of four places that were missing: Nordic Wellness Hagastaden, Fitness24Seven Kista Centrum and the two gyms of Karolinska Institutet,
+which are free for its students and staff. What still has no times (Becore: one range and no days; Passagen, Fit4Life and EMS Shape: classes or appointments, no opening hours;
+four outdoor gyms whose page says that they exist and nothing else) says why in that document. The candidates that stand within 60 m of a confirmed place but carry ANOTHER
+name are printed too (Nordic Wellness Hagastaden was hidden by Friskis & Svettis Hagastan: a check of the distance only called it confirmed).
 
 Usage: python tools/build_gyms.py [--offline]   (--offline does not ask OpenStreetMap for candidates: the file is the same)
 
