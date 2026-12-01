@@ -424,9 +424,14 @@ anything seen only through a search snippet.
 TIMES (30 Nov 2026, docs/OBRA_GIMNASIOS_HORARIOS.md): the pages of the clubs that had none were read again for their WEEK (the tables "Öppettider" and "Bemannat" of
 Nordic Wellness, "Alla öppettider" of STC, "Ordinarie öppettider" of Friskis & Svettis, the tables of SATS, Itrim and Saga, the page of the City of Stockholm for the gym of
 Forsgrénska badet) and so were the pages of four places that were missing: Nordic Wellness Hagastaden, Fitness24Seven Kista Centrum and the two gyms of Karolinska Institutet,
-which are free for its students and staff. What still has no times (Becore: one range and no days; Passagen, Fit4Life and EMS Shape: classes or appointments, no opening hours;
+which are free for its students and staff. What still has no times (Becore: one range and no days; Passagen: "Open Gym 05:00-23:00" for one card only and no days; EMS Shape: classes or appointments, no opening hours;
 four outdoor gyms whose page says that they exist and nothing else) says why in that document. The candidates that stand within 60 m of a confirmed place but carry ANOTHER
 name are printed too (Nordic Wellness Hagastaden was hidden by Friskis & Svettis Hagastan: a check of the distance only called it confirmed).
+
+TIMES (30 Nov 2026, second look, docs/OBRA_GIMNASIOS_HORARIOS.md): the pages of the places that still had none were read once more, with every page that they link. One place has them now:
+Fit4Life CrossFit Vasastan, whose page on its booking platform (the one that its own site links as "Öppna schemat i Mana" and "FAQ") has the table "Dörråtkomsttider": the days and the
+times at which a member, or a person with a booking, can unlock the door with the phone (05:00-22:00 every day). Nothing else changed: SATS announces a new week only for SoFo (already here),
+and Nordic Wellness Kista Torshamnsgatan is a club that opens on 15 Feb 2027 and gives no hours yet.
 
 Usage: python tools/build_gyms.py [--offline]   (--offline does not ask OpenStreetMap for candidates: the file is the same)
 
