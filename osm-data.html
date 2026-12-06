@@ -75,6 +75,12 @@ text, position, rank (1 an OpenStreetMap name, 2 an address, 3 the nearest addre
 OpenStreetMap; the 50 names that the app takes from KTH Places for its own buildings are not part of it and are not offered under this licence. It was made by <code>build_building_labels.py</code>,
 whose first lines describe the format.</p>
 
+<h2>The entrances of the KTH buildings</h2>
+<p><code>entrances_osm.json</code> holds the entrances of the KTH buildings with floor plans that come from OpenStreetMap: the entrance nodes on the outline of a building and, for a building
+with no other entrance known, the places where footpaths end at its outline. Each one is a position (the place that OpenStreetMap gives the node or the end of the footpath), whether OpenStreetMap marks it as the main entrance, and its source.
+It is the part of the file <code>entrances.json</code> of the app that comes from OpenStreetMap; the rest of that file (the outlines of the buildings and the entrance halls read from the floor plans,
+the floors and the kinds of door) is KTH Places data and is not offered under this licence. It was made by <code>build_entrances.py</code>, whose first lines describe how.</p>
+
 <h2>The relief of the 3D map (not OpenStreetMap)</h2>
 <p>The shading of the hills that the 3D map draws at the zoom of the region comes from a different source: the Copernicus DEM GLO-30 (a digital surface model of about 30 m), cut into tiles by <code>relief.py</code> into its own file,
 <code>map3d_terrain.pmtiles</code>. It is <strong>not</strong> made from OpenStreetMap, it is not under the ODbL and it is not part of the files offered on this page. Credit: Produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and

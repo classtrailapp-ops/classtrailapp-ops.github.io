@@ -42,6 +42,7 @@ door_refs.json: House letters of the entrances of the buildings that have severa
 campus.json: Places near the campuses: food places, shops (supermarkets, convenience stores, kiosks, greengrocers, bakeries), pharmacies, cash machines, post offices and parcel lockers, drinking water, bike shops, toilets (with whether they are paid and for whom), defibrillators, chargers, and the named buildings of the campuses
 addresses.json: Address points (street and house number)
 building_labels_osm.json: The names of the buildings that OpenStreetMap gives and the street addresses that label the others (rows of rank 1, 2 and 3 of the file building_labels.json of the app: text, latitude, longitude, rank, area, key, kind). The 50 rows of rank 0, whose names are taken from KTH Places, are NOT in this file and are not offered under this licence
+entrances_osm.json: The entrances of the KTH buildings with floor plans that come from OpenStreetMap: the entrance nodes on the outline of a building (source osm) and, for a building with no entrance hall and no entrance node, the places where footpaths end at its outline (source path), each as latitude and longitude (degrees x 1,000,000, the place that OpenStreetMap gives the node or the end of the footpath), 1 when OpenStreetMap marks it as the main entrance (else 0) and its source. These are the rows of source osm and path of the file entrances.json of the app; the rest of that file (the outlines of the buildings and the entrance halls read from the floor plans, the floor and the kind of each door, the courtyards) is KTH Places data and is NOT offered under this licence
 gyms.json: Gyms and outdoor gyms near the campuses (OpenStreetMap places plus facts named in the file)
 hours.json: Opening times and web pages of the places of the map: the opening_hours and website tags of OpenStreetMap, and times read on official pages (marked in the file, with their own terms)
 scooter_parking.json: Scooter parking places (open data of Stockholm city, OpenStreetMap; sources named in the file)
@@ -55,6 +56,39 @@ vector_region_paths.bin: Paths of the whole area of the street maps outside the 
 map_labels.bin: The words of the 2D map: the names of streets (a label every 300 m of each named street), places (suburbs, islands, villages), lakes and bays, parks and nature reserves, stations, shops and services and buildings of the whole area of the street maps, each with its class, the zoom from which it is written, its priority and its place (OpenStreetMap names, in the language of the place; binary, whole numbers of 1/2^23 of the width of the world)
 emergency.json: Defibrillators, hospitals, urgent care and primary care centres of the county of Stockholm for the emergency panel: the OpenStreetMap objects (type and number, position, name, a free text of the tags that is not translated, opening hours, access) as of the day of the extract that the first line says
 bike_graph.bin: Bicycle network of greater Stockholm, Sodertalje and Haninge: cycle ways, paths, streets and what a rider can do on them, as nodes and edges (binary)
+
+SHA-256 OF THE FILES (each line as sha256sum writes it: the hash, two spaces, the name of the file in the zip)
+--------------------------------------------------------------------------------------------------------------
+4a0f29fee461b763f4ab5452af1b866e6608e32e60c17e7f73291deba1a87231  vector_map.json
+e3f9c23d68e61f229d173d6d9d50b60a5dcc2a19e8f4dbc14b630438aa6f32af  vector_region.json
+3ea17cf456d62dff143569683b57f5dd363142dd1ab95c0ba809b20fa7853ac5  vector_outer.json
+77121e5b65aa99f61801e330faa98d7f1dee3550ffb5a5f8d0d14a31ab224008  vector_flemingsberg.json
+99ff635f2bb26e32a03e7e295589bbef97408fe70dbe957bde5785dd4c9cbcde  vector_ersta.json
+965fbf40eca472414c0d0d09e4d23245c1bc2ae8ba586d0a87e855f1c13d7089  vector_frescati.json
+450f0bade24e41580b545d037f1fd9b9440df297a6a6df3cf56c714e704483b2  vector_haninge.json
+d6f9a1b3217b9155f827ae285a1a8722017922a5cfe2784fb27876edcd7998d6  vector_kista.json
+3aa78906f2f30c00ec57fe7c2c6c39c875fcc99daf41690af14d7324a24c26f5  vector_sodertalje.json
+404d570787c009223bfad5f2ec481f87de7069b3a0ddf386eb55c48c94e29433  vector_solna.json
+6093edc7191c40bfc018f7de6a4da8c71e253182280aa23c631e319741127139  walk_graph.json
+0efce47987bc6c0088d9df56048b94d395a2efd3344920c3cbdac056d98bf7c2  doors.json
+201c242d9671d4f3ffadd4bb8c616eab8db8bffc12d1dfccf395b5d071f65241  door_refs.json
+b27abc3983323d0f617a8dffff0c07eee33b0ed42af8465285fb599cb7e9e6a8  campus.json
+8ec227b8c2f09fc76b126bb667bf071a94d0949f6f000f3821967b2bec441935  addresses.json
+9dd4c5fb1a7b6044f64d21ad43a0d64384e77995b04f96d851feb93383490dc8  building_labels_osm.json
+153ae43f06b47dbe117cf6b46e93c34abff9b7bea917835c6d9b215ad081bf6d  entrances_osm.json
+77bfea99b874e366449635d337f14c20014ca8aeb4024cc4dfa132031eb9fde0  gyms.json
+0f92e878a112e274a89266bfefdfffba05377acb3848132f6af1b8e2b5471ffc  hours.json
+e90d70776081189c516585d96db5fccf31af1e75ade1798c0b9e2b05eb61a456  scooter_parking.json
+d99692080262adbf83de1086cd35c68fd59f632da67e102eaba1d21bcfec0622  access.json
+f930db91606087a189845380cf9ccbfbefca742cdb85a6a979ed928b743b212f  institution_places.json
+d4d3113315e346cd33113af6124bb6f618833bc5fb75c49acd792e55002a229c  bike_parking.json
+3b06451d954e51f9a369371b6f29c5f7628d5e5367b20477466a0f9e90942a90  map3d.pmtiles
+9273b318b9e4af2b0121db779871b3dac5ba5c6ec9808b0dc831cfd398fe249b  vector_region_buildings.bin
+42ce3d27cf1721eae066606fe58ce1371c14436f34bc0cd3204576bd22c17b3a  vector_region_zones.bin
+f6aebef103da6e01b6365f0d31091b70cb5ba1b4f98fa705bb75a21d5741aa6e  vector_region_paths.bin
+196a64cbf239e2df810e48702b1df706ac3122c18a35149e34e08488a229c82d  map_labels.bin
+24aaaa3b94f93623190b33ef27fbff67ea55ba8db9879221c715529418ef76d6  emergency.json
+b3dbcfb17906ec07534ea4437ac43535dada3c94a47e2dd047cb1cab1ffb8403  bike_graph.bin
 
 FORMAT NOTES (from the scripts that build the files)
 ---------------------------------------------------
@@ -263,7 +297,8 @@ Entrances that are private (access=private|no), emergency exits and plain exits 
 
 File: {"q": 1000000, "b": [[lat, lng, areaM2, kth, ring, doors], ...]} in 1/q degrees; ring = flat [lat, lng, ...];
 doors = [[lat, lng, kind], ...] with kind 0 main, 1 door, 2 service, 3 guessed; kth = 1 when the building is one of
-the KTH buildings with floor plans (the app uses the entrances of its own catalogue for those).
+the KTH buildings with floor plans (the app uses the entrances of its own catalogue for those). A building that is built round a courtyard has a 7th field, the list of its
+courtyards as rings like `ring` (`yards_of`; tools/patch_osm_yards.py puts them in a file that was made before): a person in the yard is not inside the building.
 
 [build_door_refs.py]
 The house letters of the entrances of a building that has several: assets/data/door_refs.json.
@@ -394,6 +429,30 @@ A building with none of these has no label (nothing is invented).
 File: {"labels": [[text, lat, lng, rank, areaM2, key]...]}  rank 0 = KTH name, 1 = OSM name, 2 = address, 3 = nearest address;
 key = KTH building key for rank 0, else "".
 
+[build_entrances.py]
+Entrances of every placed building, per floor: assets/data/entrances.json.
+
+    tools/.venv/Scripts/python tools/build_entrances.py [--sheet OUT_DIR key ...]
+
+Why: a walking route has to end at a door, not at the middle of the building, and some buildings stand on a
+slope and have entrances on several floors. Sources, strongest first:
+  * entrance halls of the KTH plans (room type "Entré") that touch the outer wall of their floor: the door is
+    where the hall meets the outer wall (an exterior door drawn there, when there is one, gives its exact place);
+  * OpenStreetMap entrance nodes on the outline of the building (entrance=main marks the main one); the floor
+    is the one whose hall or exterior door lies next to it;
+  * for buildings with neither (a few): the places where OpenStreetMap footpaths end at the outline.
+Entrances are written in the plan's own metres (x east, y down, as in the floor plan SVGs), so the app puts them on
+the map with the same pose as the plan (assets/nav/georef.json, hand-fitted).
+
+File: {buildingKey: {"o": [flat rings x,y,x,y.. of the footprint of all floors together],
+                     "i": [flat rings of its courtyards] (only when it has one: see yards()),
+                     "e": [{"p": planId, "f": floor, "x": .., "y": .., "h": planRoomId|null, "m": 1|0, "s": source}]}}
+An entrance of source "osm" or "path" also has "g": [lat, lng] in 1/1,000,000 degrees, the place that OpenStreetMap gives the node (or the end of the footpath), which the offer of the OpenStreetMap
+data uses; "x" and "y" may be the exterior door of the plan next to it.
+source: "hall" (entrance hall on the outer wall), "osm", "path", "door" (exterior door, nothing better known), "point" (outer wall
+nearest to the KTH coordinate of the building); a trailing "?" means
+the floor is a guess (the nearest entrance's floor).
+
 [build_gyms.py]
 Builds assets/data/gyms.json: gyms and outdoor gyms (utegym) near the KTH campuses.
 
@@ -504,6 +563,8 @@ What it keeps (one Overpass query per campus box, free):
           status  the wheelchair tag of any other place or building that has one: {"node/123": "yes" | "limited" | "no"}, so that
                   a place the app already shows can say whether it is accessible.
 The file says what the data says: a place with no tag is NOT in `status` (unknown is not the same as not accessible).
+  doors   the step of the entrances of the buildings of the map: added by tools/add_entrance_steps.py, which reads the extract; this script keeps
+          the key of the file it replaces (run that one again after this one).
 Data (c) OpenStreetMap contributors, ODbL: the file is offered in the open data zip (tools/pack_osm_data.py).
 
 [institution_places.py]
@@ -803,7 +864,9 @@ here reads a file or the network: it takes the tags and the geometry of an objec
 The rules in one place (the numbers were chosen by measuring the extract, docs/OBRA_2D_TEXTO.md sections 3 and 4):
 
   names       the `name` tag (else `name:sv`); a street with several names ("A;B") gives one label for each; a name shorter than 2 or longer than 60 letters, one with no letter,
-              or one that is a sign and not a name is left out. Never a translation and never an invented name: an object with no name has no label
+              or one that is a sign and not a name is left out. Never a translation and never an invented name: an object with no name has no label. A name in another script
+              than the Latin one is written with the name in Latin letters that the object has (`name:sv`, `name:latin`, `int_name`), or, when only a few of its letters
+              are Cyrillic or Greek ones that look like Latin ones, with those letters made Latin (`latin_name`)
   streets     every named highway of the classes the map draws as streets (motorway to tertiary, residential, unclassified, living street, pedestrian). The ways of one name and one
               class are joined where they touch, and each joined line gets a label every 300 m (so that every point of a street is within 150 m of a label of its name), in the
               middle of each stretch, and, for the lines longer than 300 m, a second set between them every 150 m from zoom 17.5 and, on the roads of class secondary and above,
@@ -817,7 +880,8 @@ The rules in one place (the numbers were chosen by measuring the extract, docs/O
               positions of a station are not labels)
   poi         a curated list of shops, services, food, culture, health, education, lodging and worship by class (POI, below), written from zoom 14.5 to 18.25 by how much a student
               looks for it; the long tail (one more hairdresser, any shop with a name that the list does not name) from zoom 18 or 18.25, when a screen is 120 m by 240 m
-  buildings   a building with a name that is not a shop or a service already, by its footprint, from zoom 16
+  buildings   a building with a name that is not a shop or a service already, by its footprint, from zoom 16; a name that is a code ("GK00", "EK11 / AG2": a digit and no word)
+              is not a name, unless OpenStreetMap says more of the building (`is_code`, CODE_KEEPS)
 
 [fetch_label_extras.py]
 Fetches, from the free Overpass servers, the words that the extract of BBBike does not have, and writes the labels of them (tools/map_labels_extras.json) for tools/build_map_labels.py.
